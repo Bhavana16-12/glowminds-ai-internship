@@ -33,7 +33,7 @@ All **10 core concepts** from the Week 1 Reading Notes (*How Modern AI Apps Work
 - Definition and plain-English explanation
 - How it works (diagrams, tables, or code snippets)
 - Real-world applications and why it matters
-- 2 original real-life examples per concept (separate from the guide's examples)
+- 2 original real-life examples per concept (**1 college/student + 1 industry/application**, distinct from the guide's examples), each explaining *how it is used*, *Input → Process → Output*, and *why it belongs to that concept*
 - Practice tasks — completed where conceptual/design-based, or clearly marked **Pending** where manual execution / API keys are required
 
 | # | Concept | Notes | Practice Task Status |
