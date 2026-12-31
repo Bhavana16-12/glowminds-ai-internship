@@ -1,4 +1,5 @@
 
+import sys
 from mcp.server.fastmcp import FastMCP
 
 # Create MCP server
@@ -51,5 +52,5 @@ def knowledge_search(topic: str) -> str:
 
 # Start MCP server
 if __name__ == "__main__":
-    print("Starting Glowminds MCP Server...")
+    print("Starting Glowminds MCP Server...", file=sys.stderr)
     mcp.run(transport="stdio")

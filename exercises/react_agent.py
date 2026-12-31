@@ -9,12 +9,12 @@ from google.genai import types
 
 load_dotenv()
 
-api_key = os.getenv("GEMINI_API_KEY")
-if not api_key:
-    raise RuntimeError("Set GEMINI_API_KEY in your local .env file.")
+api_key = os.getenv("GEMINI_API_KEY", "").strip()
+if not api_key or api_key == "your_gemini_api_key_here":
+    raise RuntimeError("Set a real GEMINI_API_KEY in your local .env file.")
 
 client = genai.Client(api_key=api_key)
-MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
 
 
 def calculator(expression: str) -> str:

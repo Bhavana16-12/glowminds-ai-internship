@@ -5,10 +5,12 @@ from google import genai
 
 load_dotenv()
 
-api_key = os.getenv("GEMINI_API_KEY")
+api_key = os.getenv("GEMINI_API_KEY", "").strip()
 
-if not api_key:
-    raise ValueError("GEMINI_API_KEY is missing from .env")
+if not api_key or api_key == "your_gemini_api_key_here":
+    raise ValueError("GEMINI_API_KEY is missing or still set to the placeholder in .env")
+
+model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
 
 client = genai.Client(api_key=api_key)
 
@@ -62,7 +64,7 @@ for index, test in enumerate(test_cases, start=1):
         start_time = time.time()
 
         response = client.models.generate_content(
-            model="gemini-2.5-flash",
+            model=model,
             contents=prompt
         )
 

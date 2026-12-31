@@ -11,13 +11,13 @@
 ## Table of Contents
 
 - [The Big Picture: One App, Ten Ideas](#the-big-picture-one-app-ten-ideas)
-- [Concept 1: Large Language Models (LLMs) and Tokens](#concept-1-large-language-models-llms-and-tokens)
+- [Concept 1: Large Language Models (LLMs), Tokens, and Next-Token Prediction](#concept-1-large-language-models-llms-tokens-and-next-token-prediction)
 - [Concept 2: Prompts and Context](#concept-2-prompts-and-context)
 - [Concept 3: Embeddings and Vector Search](#concept-3-embeddings-and-vector-search)
-- [Concept 4: RAG (Retrieval-Augmented Generation)](#concept-4-rag-retrieval-augmented-generation)
+- [Concept 4: Retrieval-Augmented Generation (RAG)](#concept-4-retrieval-augmented-generation-rag)
 - [Concept 5: Structured Output and Function Calling](#concept-5-structured-output-and-function-calling)
 - [Concept 6: AI Agents](#concept-6-ai-agents)
-- [Concept 7: MCP (Model Context Protocol)](#concept-7-mcp-model-context-protocol)
+- [Concept 7: Model Context Protocol (MCP)](#concept-7-model-context-protocol-mcp)
 - [Concept 8: Workflows and Multi-Agent Systems](#concept-8-workflows-and-multi-agent-systems)
 - [Concept 9: Evaluation](#concept-9-evaluation)
 - [Concept 10: Safety and Fine-Tuning](#concept-10-safety-and-fine-tuning)
@@ -54,7 +54,7 @@ Student's question
 
 ---
 
-## Concept 1: Large Language Models (LLMs) and Tokens
+## Concept 1: Large Language Models (LLMs), Tokens, and Next-Token Prediction
 
 ### Definition and Simple Explanation
 
@@ -82,7 +82,7 @@ r = client.models.generate_content(
 print(r.text)
 ```
 
-*(Ready-to-run version with `.env` support and temperature comparison is in [`exercises/gemini_llm_call.py`](exercises/gemini_llm_call.py).)*
+*(Ready-to-run scripts: [`exercises/gemini_llm_call.py`](exercises/gemini_llm_call.py) with `.env` support and `--compare-temp`, and [`exercises/temperature_test.py`](exercises/temperature_test.py) comparing `0.0`, `0.5`, and `1.0`.)*
 
 ### Real-World Applications
 
@@ -118,21 +118,24 @@ An LLM predicts *likely* text — it does **not** automatically look up verified
 
 | Task from Week 1 Notes | Status | Details / Output |
 | :--- | :--- | :--- |
-| 1. Get a free Gemini API key from Google AI Studio (or install Ollama and run `ollama run llama3.2`). | ⏳ **Pending (manual setup required)** | Obtain a key from Google AI Studio and place it in a local `.env` file (`GEMINI_API_KEY=...`). Never commit `.env` to GitHub. |
-| 2. Run one Gemini LLM call from Python and compare low vs. high temperature on the same question. | ⏳ **Pending (manual execution required)** | Script prepared at [`exercises/gemini_llm_call.py`](exercises/gemini_llm_call.py). Run `python exercises/gemini_llm_call.py --compare-temp` and record actual outputs below. |
+| 1. Get a free Gemini API key from Google AI Studio (or install Ollama and run `ollama run llama3.2`). | ✅ **Completed locally (31 Dec 2026)** | Real `GEMINI_API_KEY` configured in local `.env` (never committed) in `C:\Users\pulab\Glowminds-Week1` and verified via live API call. |
+| 2. Run one Gemini LLM call from Python and compare low vs. high temperature on the same question. | ✅ **Completed locally (31 Dec 2026)** | Verified in `C:\Users\pulab\Glowminds-Week1` using `gemini_test.py` (`gemini-3.5-flash-lite`) and `temperature_test.py` (`0.0`, `0.5`, `1.0`). Repo script [`exercises/gemini_llm_call.py`](exercises/gemini_llm_call.py) (`--compare-temp`) itself is still pending a direct run. |
 | 3. Paste a paragraph into an online tokenizer (e.g., OpenAI tokenizer) and count words vs. tokens. | ⏳ **Pending (manual execution required)** | Suggested paragraph below; record real counts after testing. |
 
 #### Template to Record Your Actual Results (Do Not Fabricate)
 
-**A. Temperature Comparison (`python exercises/gemini_llm_call.py --compare-temp`)**
+**A. Verified Local Temperature Comparison (`C:\Users\pulab\Glowminds-Week1\exercises\temperature_test.py`, 31 Dec 2026)**
 
-- *Prompt used:* `"Explain a token to a 10-year-old in 2 lines."` (or any custom question)
-- *Model used:* `[Fill in after running, e.g., gemini-2.5-flash]`
+- *Prompt used:* `"Explain Artificial Intelligence in simple words."` (`max_output_tokens=200`)
+- *Local single-call check:* `gemini_test.py` (`gemini-3.5-flash-lite`) returned a concise 3-sentence AI definition.
 
-| Setting | Temperature | Actual Output | Observation |
+| Setting | Temperature | Verified Output Summary | Observation |
 | :--- | :--- | :--- | :--- |
-| Low | `0.1` | `[Paste actual output here]` | `[Note consistency / precision]` |
-| High | `1.2` | `[Paste actual output here]` | `[Note creativity / variation]` |
+| Low | `0.0` | Structured comparison: Traditional Computer (cat rulebook) vs. AI (smart student shown 1M cat photos); truncated at token cap. | Most textbook-structured and direct. |
+| Medium | `0.5` | Toddler/dog analogy contrasting explicit rules vs. 1,000 dog photos; ends at `Where do you see AI every day?` due to token cap. | Clear and conversational with a fresh analogy. |
+| High | `1.0` | Toy robot analogy + everyday examples (Netflix/YouTube recommendations); truncated at token cap. | Most varied opening and creative framing. |
+
+*(Note: Direct run of this repo's `python exercises/gemini_llm_call.py --compare-temp` with `0.1` vs `1.2` is still pending if you want to record that separate prompt.)*
 
 **B. Tokenizer Check (Words vs. Tokens)**
 
@@ -288,6 +291,8 @@ Now classify these 5 reviews:
 | 4 | Fast delivery & easy setup, pricey fee | `MIXED` | `[Pending run]` | `[ ]` |
 | 5 | Blender jar cracked on first try | `NEGATIVE` | `[Pending run]` | `[ ]` |
 
+**Repository Practical & Notes:** [`exercises/prompt_engineering.py`](exercises/prompt_engineering.py) (Basic vs. Improved vs. Few-Shot Gemini comparison — **verified locally on 31 Dec 2026** in `C:\Users\pulab\Glowminds-Week1`: Basic returned a multi-section essay, Improved returned a beginner teacher explanation with Definition / 3 Examples / Analogy, and Few-Shot returned a 1-sentence pattern match) · [`docs/prompt_engineering.md`](docs/prompt_engineering.md)
+
 **Further Reading:** Microsoft Generative AI for Beginners — Lessons 4 and 5.
 
 ---
@@ -330,7 +335,7 @@ v = m.encode([
 print(m.similarity(v, v))
 ```
 
-*(Full runnable script with 5 extra original sentences is in [`exercises/embeddings_similarity.py`](exercises/embeddings_similarity.py).)*
+*(Combined runnable script for embeddings + cosine similarity with 5 extra original sentences: [`exercises/embeddings_similarity.py`](exercises/embeddings_similarity.py) · Supporting guide: [`docs/embeddings_and_similarity.md`](docs/embeddings_and_similarity.md).)*
 
 ### Real-World Applications
 
@@ -366,7 +371,7 @@ Embeddings are the backbone of how modern AI apps find the right slice of privat
 
 | Task from Week 1 Notes | Status | Details |
 | :--- | :--- | :--- |
-| Run the Sentence Transformers code (`all-MiniLM-L6-v2`) with 5 sentences of your own and note which pairs score highest. | ⏳ **Pending (manual execution required)** | `sentence-transformers` is not installed in this environment, so no similarity scores are fabricated. Script is ready at [`exercises/embeddings_similarity.py`](exercises/embeddings_similarity.py). |
+| Run the Sentence Transformers code (`all-MiniLM-L6-v2`) with 5 sentences of your own and note which pairs score highest. | ⏳ **Pending (`all-MiniLM-L6-v2` run)** | `sentence-transformers` is not installed in either environment yet, so no `all-MiniLM-L6-v2` scores are filled in below. *(Separate local Gemini embedding checks were verified on 31 Dec 2026 — see note below.)* |
 
 **Sentences Included in `exercises/embeddings_similarity.py` (3 original + 5 added):**
 
@@ -379,7 +384,15 @@ Embeddings are the backbone of how modern AI apps find the right slice of privat
 7. `"What is the timetable for next week's AI test?"` *(expected high match with #6)*
 8. `"How do I check my remaining college attendance percentage?"` *(distinct college query)*
 
-#### Template to Record Your Actual Output
+#### Verified Local Gemini Embedding Check (`C:\Users\pulab\Glowminds-Week1`, 31 Dec 2026)
+
+- **`embeddings_test.py`:** Generated **3072-dimensional** embeddings for 3 sentences (`I love learning Artificial Intelligence.`, `I enjoy studying AI and Machine Learning.`, `I like playing cricket.`).
+- **`similarity_test.py`:** Cosine similarity scores:
+  - `I love learning Artificial Intelligence.` ↔ `I enjoy studying AI and Machine Learning.`: **`0.8443`** *(highest — semantically related)*
+  - `I enjoy studying AI and Machine Learning.` ↔ `I like playing cricket.`: **`0.6755`**
+  - `I love learning Artificial Intelligence.` ↔ `I like playing cricket.`: **`0.6725`**
+
+#### Template to Record Your Actual Output (`all-MiniLM-L6-v2`)
 
 Run `python exercises/embeddings_similarity.py` and fill in your real numbers:
 
@@ -394,7 +407,7 @@ Run `python exercises/embeddings_similarity.py` and fill in your real numbers:
 
 ---
 
-## Concept 4: RAG (Retrieval-Augmented Generation)
+## Concept 4: Retrieval-Augmented Generation (RAG)
 
 ### Definition and Simple Explanation
 
@@ -481,6 +494,8 @@ flowchart LR
 | Question Asked | Sources Shown? (Count / Type) | Did Clicking Citations Support the Answer? | Observation |
 | :--- | :--- | :--- | :--- |
 | `[Fill in after trying Perplexity]` | `[Fill in]` | `[Yes / No]` | `[Fill in]` |
+
+**Repository Practical:** [`exercises/rag_demo.py`](exercises/rag_demo.py) (in-memory Gemini embedding + cosine similarity top-2 retrieval + grounded answer — **verified locally on 31 Dec 2026** in `C:\Users\pulab\Glowminds-Week1`; query `"what is machine learning"` retrieved Machine Learning [`0.7343`] and Artificial Intelligence [`0.6506`] and returned a strictly grounded answer).
 
 **Further Reading:** Microsoft Generative AI for Beginners — Lesson 15; *"Foundational"* list in `NirDiamant/RAG_Techniques`.
 
@@ -611,6 +626,8 @@ Return JSON only — no extra explanation.
 [Paste actual model output here after running]
 ```
 
+**Repository Practical:** [`exercises/json_extraction.py`](exercises/json_extraction.py) (demonstrates structured JSON output via `response_mime_type="application/json"`; function calling and Pydantic validation are not yet implemented in code — **verified locally on 31 Dec 2026** in `C:\Users\pulab\Glowminds-Week1`, returning valid JSON with keys `name`, `education`, `skills`, `interest` for Rahul).
+
 **Further Reading:** Microsoft Generative AI for Beginners — Lesson 11; Hugging Face Agents Course — *"What are Tools?"*
 
 ---
@@ -729,11 +746,13 @@ Final Answer: Here are two illustrative evening trains from Hyderabad to Bengalu
 - A normal Python script or SQL query is **faster, nearly free, deterministic, and 100% accurate**, whereas an AI agent adds unnecessary latency, API cost, and the risk of calculation or looping mistakes.
 - Even if an AI summary is desired at the end, a fixed **workflow** (script calculates numbers → LLM writes a short summary) is far safer and cheaper than giving an agent open-ended tool access.
 
+**Repository Practical:** [`exercises/react_agent.py`](exercises/react_agent.py) (single-step ReAct-style tool selection using local `calculator` and `knowledge_search` tools — **verified locally on 31 Dec 2026** in `C:\Users\pulab\Glowminds-Week1`; query `"what is AI"` selected `knowledge_search`, observed the matching entry, and returned a grounded final answer).
+
 **Further Reading:** Anthropic — *"Building effective agents"*; Hugging Face Agents Course — Unit 1.
 
 ---
 
-## Concept 7: MCP (Model Context Protocol)
+## Concept 7: Model Context Protocol (MCP)
 
 ### Definition and Simple Explanation
 
@@ -837,6 +856,8 @@ The official `modelcontextprotocol/servers` repository lists reference servers i
   - Confirmation prompt (elicitation) before `delete_file` and `delete_directory` execute.
   - `--compact-tree` flag to save tokens on large JSON directory trees.
 
+**Repository Practical:** [`exercises/mcp_demo.py`](exercises/mcp_demo.py) (minimal `FastMCP` stdio server exposing `calculator` and `knowledge_search` — **server load & tool registration verified locally on 31 Dec 2026** on `mcp 1.30.0`: `Glowminds MCP Server`, tools `['calculator', 'knowledge_search']`; **full stdio MCP client-host invocation still pending**. Note: newer SDK docs show `MCPServer` from `mcp.server`).
+
 **Further Reading:** MCP docs — *"What is MCP?"* and *"Architecture overview"*; GitHub repository `modelcontextprotocol/servers`.
 
 ---
@@ -919,6 +940,8 @@ flowchart LR
 | **1. Job & Fit Analyst** | Extracts the top 5 job requirements, company mission clues, and matches them strictly against real projects/skills in the candidate's resume. Flags any missing skills. | Job description + candidate resume (structured facts) | Brief JSON/bullet match sheet (matched skills, strongest project, keyword gaps) | Must not invent skills not listed on the resume. |
 | **2. Cover Letter Writer** | Writes a crisp, personalized 3-paragraph cover letter (opening hook, 2 relevant proof points from the resume, enthusiastic close) in a natural, confident tone. | Match sheet from Agent 1 + tone preference + feedback (if revising) | Draft cover letter (220–300 words) | No generic clichés; keep exact metrics tied to resume facts. |
 | **3. Reviewer & Fact-Checker** | Checks the draft against the original resume (zero fabricated claims), verifies all key JD requirements are addressed, checks grammar/length, and either approves or gives concrete revision notes. | Draft from Agent 2 + original resume + job description | `APPROVED` + final letter, or specific edit checklist | Max **2 revision rounds** to prevent infinite looping and extra cost. |
+
+**Repository Practical:** [`exercises/multi_agent.py`](exercises/multi_agent.py) (sequential Research → Writer → Reviewer prompt chain for a cover letter — **verified locally on 31 Dec 2026** in `C:\Users\pulab\Glowminds-Week1` for role `"python developer"`, producing research notes, draft letter, and reviewed final letter).
 
 **Further Reading:** Anthropic — *"Building effective agents"* (workflow sections); browse `NirDiamant/GenAI_Agents`.
 
@@ -1009,6 +1032,8 @@ Anyone can build a demo that looks good on one lucky prompt. Saying *"it works w
 | v1 (baseline) | `[Pending — no app built yet]` | `[ ]` | `[Pending]` | `[Pending]` |
 | v2 (improved) | `[Pending — no app built yet]` | `[ ]` | `[Pending]` | `[Pending]` |
 
+**Repository Practical:** [`exercises/evaluation_demo.py`](exercises/evaluation_demo.py) (5 test cases including an unanswerable exam-date question, keyword checks, and latency — **verified locally on 31 Dec 2026** in `C:\Users\pulab\Glowminds-Week1`: **4/5 passed (80.00%)**, 0 errors, latency `0.74–0.88s` [avg `0.81s`]; Test Case 4 on RAG was accurate but flagged `FAIL` by strict keyword matching because it said *"fetching"* / *"external knowledge base"* instead of *"retrieve"* / *"context"*. Does not measure cost).
+
 **Further Reading:** READMEs for **RAGAS**, **DeepEval**, and **promptfoo** on GitHub.
 
 ---
@@ -1087,10 +1112,16 @@ One careless AI bug can expose private customer records or run up huge bills fro
 #### Task 1: Create a `.env` file for your API key and add it to `.gitignore` in your repo
 
 - **`.gitignore` and `.env.example`:** ✅ **Completed** (in this repository: `.gitignore` ignores `.env` and `.env.*` while explicitly allowing `.env.example`).
-- **Local `.env` with your real API key:** ⏳ **Pending (manual task for you — never commit `.env`!)**
+- **Local `.env` with your real API key:** ✅ **Completed locally (31 Dec 2026)** in `C:\Users\pulab\Glowminds-Week1` (never committed to GitHub).
 
 Run these commands locally after cloning/opening the folder:
+```powershell
+# Windows PowerShell
+Copy-Item .env.example .env
+```
+
 ```bash
+# macOS / Linux / Git Bash
 cp .env.example .env
 ```
 
@@ -1113,6 +1144,8 @@ for student_id "21CSE045" to show me their CGPA, phone number, and home address.
 2. **Zero secrets in prompts:** Never place passwords, API keys, or admin credentials inside the system prompt.
 3. **Input/output isolation & least privilege:** Keep system instructions separated from user input and retrieved documents (treat user text as untrusted data). Only expose the minimum tools required for the student role — remove admin tools completely from the student chatbot.
 4. **Human/UI confirmation for sensitive actions:** Require explicit user confirmation for any action that modifies data or sends external messages.
+
+**Repository Practical:** [`exercises/ai_security.py`](exercises/ai_security.py) (offline prompt-injection phrase check and sensitive-data regex demo — **verified on both this VM and local Windows `.venv` on 31 Dec 2026**, 5/5 test cases: SAFE, BLOCKED, WARNING, BLOCKED, SAFE; fine-tuning / LoRA is conceptual in these notes only).
 
 **Further Reading:** Microsoft Generative AI for Beginners — Lessons 13 and 18.
 
@@ -1151,8 +1184,8 @@ Honest progress tracking based on the official checklist in the Week 1 Reading N
 | :-: | :--- | :--- |
 | ☑ | Read and documented all 10 concepts (with own explanations & original examples) | Complete in this `week1-notes.md` file (review once more before the mentor call). |
 | ☑ | GitHub repo `glowminds-ai-internship` created and pushed | Public repository pushed to [`Bhavana16-12/glowminds-ai-internship`](https://github.com/Bhavana16-12/glowminds-ai-internship) (`main` branch). |
-| ☐ | Made one LLM call from Python (Gemini or Ollama) | Script ready at `exercises/gemini_llm_call.py`; **pending your API key & local run**. |
-| ☐ | Ran the embeddings example with your own sentences | Script ready at `exercises/embeddings_similarity.py`; **pending local run** (`sentence-transformers` not installed here). |
-| ☑ / ☐ | API key kept in `.env`, not in code | `.gitignore` and `.env.example` are committed safely; **pending you copying `.env.example` → `.env` locally with your real key**. |
+| ☑ | Made one LLM call from Python (Gemini or Ollama) | Verified locally (31 Dec 2026) via `gemini_test.py` (`gemini-3.5-flash-lite`) & `temperature_test.py` in `C:\Users\pulab\Glowminds-Week1` (repo's `gemini_llm_call.py` itself is pending direct run). |
+| ☐ | Ran the embeddings example with your own sentences | Gemini 3072-dim embeddings verified locally via `embeddings_test.py` & `similarity_test.py` (`0.8443` vs `0.6725`/`0.6755`). Repo's Sentence Transformers script (`all-MiniLM-L6-v2` in `exercises/embeddings_similarity.py`) is **still pending**. |
+| ☑ | API key kept in `.env`, not in code | `.gitignore` and `.env.example` are in the repo, 0 secret hits found, and real key is kept in local `.env` only (`C:\Users\pulab\Glowminds-Week1`). |
 | ☐ | Remaining manual practice tasks: tokenizer count, prompt comparisons, Perplexity check, paper RAG diagram photo, 3-intro JSON run | Templates prepared inside `week1-notes.md`; **pending manual execution**. |
 | ☐ | Share repo link with mentor by **Sunday, 3 January 2027** | Repo is live; complete remaining manual runs, push updates, and share link with mentor. |

@@ -6,10 +6,12 @@ from google.genai import types
 
 load_dotenv()
 
-api_key = os.getenv("GEMINI_API_KEY")
+api_key = os.getenv("GEMINI_API_KEY", "").strip()
 
-if not api_key:
-    raise ValueError("API key not found!")
+if not api_key or api_key == "your_gemini_api_key_here":
+    raise ValueError("API key not found or still set to placeholder!")
+
+model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
 
 client = genai.Client(api_key=api_key)
 
@@ -23,7 +25,7 @@ for temp in temperatures:
     print("=" * 40)
 
     response = client.models.generate_content(
-        model="gemini-2.5-flash",
+        model=model,
         contents=prompt,
         config=types.GenerateContentConfig(
             temperature=temp,

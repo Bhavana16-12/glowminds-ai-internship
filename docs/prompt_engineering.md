@@ -57,7 +57,7 @@ The improved prompt gives the model a clear role, audience, content requirements
 - Review and refine prompts based on the output.
 
 ## Practical Exercise
-The prompt comparison implementation is available in `../exercises/prompt_engineering.py`.
+The prompt comparison implementation is available in [prompt_engineering.py](../exercises/prompt_engineering.py).
 
 ## Conclusion
 Good prompts guide AI models toward more useful and consistent responses. Prompt engineering is an important skill for building reliable AI applications.

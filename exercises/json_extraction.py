@@ -7,8 +7,14 @@ from google.genai import types
 
 load_dotenv()
 
+api_key = os.getenv("GEMINI_API_KEY", "").strip()
+if not api_key or api_key == "your_gemini_api_key_here":
+    raise ValueError("GEMINI_API_KEY is missing or still set to the placeholder in .env!")
+
+model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+
 client = genai.Client(
-    api_key=os.getenv("GEMINI_API_KEY")
+    api_key=api_key
 )
 
 # Sample introduction
@@ -37,7 +43,7 @@ Introduction:
 print("Extracting structured information...")
 
 response = client.models.generate_content(
-    model="gemini-2.5-flash",
+    model=model,
     contents=prompt,
     config=types.GenerateContentConfig(
         response_mime_type="application/json"

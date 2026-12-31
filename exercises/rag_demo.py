@@ -5,10 +5,12 @@ from google import genai
 
 load_dotenv()
 
-api_key = os.getenv("GEMINI_API_KEY")
+api_key = os.getenv("GEMINI_API_KEY", "").strip()
 
-if not api_key:
-    raise ValueError("API key not found!")
+if not api_key or api_key == "your_gemini_api_key_here":
+    raise ValueError("API key not found or still set to placeholder!")
+
+model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
 
 client = genai.Client(api_key=api_key)
 
@@ -94,7 +96,7 @@ say that the provided documents do not contain the answer.
 print("\nGenerating RAG Answer...")
 
 response = client.models.generate_content(
-    model="gemini-2.5-flash",
+    model=model,
     contents=prompt
 )
 
