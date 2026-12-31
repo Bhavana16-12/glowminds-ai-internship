@@ -1092,7 +1092,6 @@ One careless AI bug can expose private customer records or run up huge bills fro
 Run these commands locally after cloning/opening the folder:
 ```bash
 cp .env.example .env
-# Then open .env and replace your_gemini_api_key_here with your real key
 ```
 
 #### Task 2: Write one prompt injection attack on a college chatbot, and one defence
