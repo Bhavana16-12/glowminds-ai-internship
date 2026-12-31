@@ -1,12 +1,15 @@
 # Glowminds AI Internship — Week 1
 
 **Intern:** Bhavana (Bhavana16-12)  
-**Topic:** How Modern AI Apps Work
+**Week 1 theme:** How Modern AI Apps Work
 
-This repository contains Week 1 reading notes and practical Python exercises. The notes cover the ten concepts in the internship reading guide. The exercises are small demonstrations; API-based exercises require a Gemini API key.
+This repository contains Week 1 learning notes and practical demonstrations. The main study document is [week1-notes.md](week1-notes.md). It follows the ten-concept learning sequence and includes explanations, examples, practice tasks, and clearly marked pending manual experiments.
 
-## Learning topics
-1. LLMs and tokens
+> **Important:** Do not treat a practice task as completed until you have run it and recorded the actual output. Never commit a real API key.
+
+## Learning sequence
+
+1. Large Language Models (LLMs), tokens, and next-token prediction
 2. Prompts and context
 3. Embeddings and vector search
 4. Retrieval-Augmented Generation (RAG)
@@ -15,12 +18,19 @@ This repository contains Week 1 reading notes and practical Python exercises. Th
 7. Model Context Protocol (MCP)
 8. Workflows and multi-agent systems
 9. Evaluation
-10. AI safety
+10. Safety and fine-tuning
+
+The detailed explanations and practice checklist are in [week1-notes.md](week1-notes.md).
 
 ## Repository structure
+
 ```text
 glowminds-ai-internship/
 ├── assets/
+│   └── README.md
+├── docs/
+│   ├── embeddings_and_similarity.md
+│   └── prompt_engineering.md
 ├── exercises/
 │   ├── ai_security.py
 │   ├── embeddings_similarity.py
@@ -39,7 +49,8 @@ glowminds-ai-internship/
 └── week1-notes.md
 ```
 
-## Setup (Windows PowerShell)
+## Setup — Windows PowerShell
+
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
@@ -48,14 +59,19 @@ pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-Open `.env` and add your own Gemini API key. Never upload `.env` or share your API key.
+Open `.env` and add your own Gemini API key. Keep `.env` private; it is ignored by Git.
+
+Expected environment variables:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key_here
 GEMINI_MODEL=gemini-2.5-flash
 ```
 
-## Run exercises
+## Run the practical exercises
+
+Run from the repository root after setup:
+
 ```powershell
 python exercises/gemini_llm_call.py
 python exercises/gemini_llm_call.py --compare-temp
@@ -69,19 +85,28 @@ python exercises/ai_security.py
 python exercises/multi_agent.py
 ```
 
-Run the MCP server separately with:
+Run the MCP server separately:
+
 ```powershell
 python exercises/mcp_demo.py
 ```
-It uses standard input/output transport and is intended to be launched by an MCP-compatible client.
 
-## Notes about verification
-- `week1-notes.md` is the main learning document.
-- Gemini API exercises need a valid API key and internet access.
-- The embeddings exercise downloads a sentence-transformer model on first run.
+The MCP script uses standard input/output transport and is intended to be launched by an MCP-compatible client.
+
+## Supporting notes
+
+- [Prompt Engineering](docs/prompt_engineering.md)
+- [Text Embeddings and Semantic Similarity](docs/embeddings_and_similarity.md)
+
+## Verification and limitations
+
+- The main reading document is `week1-notes.md`; it is not replaced by this README.
+- API-based exercises require a valid Gemini API key, internet access, and an available model.
+- The embeddings exercise may download a sentence-transformer model on first run.
 - The MCP demonstration requires the MCP Python SDK.
-- API model availability and quotas can change; `GEMINI_MODEL` can be adjusted in the local `.env` file.
-- These scripts are learning demonstrations, not production-ready systems. Run and review each exercise before presenting its output as a completed experiment.
+- Review each script and run it locally before presenting its output as a completed experiment.
+- The practice checklist in the notes distinguishes prepared work from tasks that still need manual execution.
 
 ## Security
-The repository contains only an environment-variable placeholder. Keep real API keys in your local `.env` file.
+
+Only placeholders belong in `.env.example`. Never upload `.env`, API keys, tokens, or other credentials.
